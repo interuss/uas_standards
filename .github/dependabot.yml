@@ -3,6 +3,8 @@ version: 2
 updates:
   - package-ecosystem: "uv"
     directory: "/"
+    allow:
+      - dependency-type: "all"
     cooldown:
       default-days: 7
     schedule:
