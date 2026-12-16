@@ -33,6 +33,6 @@ jobs:
         python-version: ${{ matrix.python-version }}
         architecture: "x64"
     - name: Install uv
-      uses: astral-sh/setup-uv@v10.3.3
+      uses: astral-sh/setup-uv@v10.4.2
     - name: test
       run: uv run pytest --cov
