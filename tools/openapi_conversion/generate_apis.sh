@@ -8,6 +8,8 @@ else
 	BASEDIR=$(readlink -e "$(dirname "$0")")
 fi
 
+set -eo pipefail
+
 cd "${BASEDIR}/../.." || exit
 
 USER_GROUP="$(id -u):$(id -g)"

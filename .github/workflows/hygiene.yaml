@@ -28,3 +28,26 @@ jobs:
       uses: astral-sh/setup-uv@v10.4.2
     - name: Lint checks
       run: make lint
+
+  apis:
+    runs-on: ubuntu-26.04
+    name: Generated APIs in sync
+    steps:
+    - uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
+        submodules: true
+    - name: setup-python
+      uses: actions/setup-python@v7.1.0
+      with:
+        python-version: "3.14"
+        architecture: "x64"
+    - name: Install uv
+      uses: astral-sh/setup-uv@v10.4.2
+    - name: Generate APIs
+      run: make apis
+    - name: Check for differences
+      run: |
+        git status --porcelain
+        git diff --exit-code
+        test -z "$(git status --porcelain)"
