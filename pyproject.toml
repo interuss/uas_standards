@@ -69,6 +69,8 @@ lint.select = [
 
 extend-exclude = ["interfaces/"]
 
+lint.ignore = ["UP042"]
+
 [tool.basedpyright]
 typeCheckingMode = "standard"
 

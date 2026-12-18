@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from enum import StrEnum
+from enum import Enum
 
 from implicitdict import ImplicitDict
 
@@ -29,7 +29,7 @@ class GetVersionResponse(ImplicitDict):
     """The version of the system with the specified system identity/boundary."""
 
 
-class OperationID(StrEnum):
+class OperationID(str, Enum):
     GetVersion = "GetVersion"
 
 

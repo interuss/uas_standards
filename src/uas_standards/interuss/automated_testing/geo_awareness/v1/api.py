@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from enum import StrEnum
+from enum import Enum
 
 from implicitdict import ImplicitDict, StringBasedDateTime
 
@@ -17,7 +17,7 @@ UUIDv4Format = str
 """String whose format matches a version-4 UUID according to RFC 4122."""
 
 
-class StatusResponseStatus(StrEnum):
+class StatusResponseStatus(str, Enum):
     """The status of the USS automated testing interface.
     - `Starting`: the USS is starting and the automated test driver should wait before sending requests.
     - `Ready`: the USS is ready to receive test requests.
@@ -35,7 +35,7 @@ class StatusResponse(ImplicitDict):
     """
 
 
-class GeozoneHttpsSourceFormat(StrEnum):
+class GeozoneHttpsSourceFormat(str, Enum):
     """The format of the response expected from the source."""
 
     ED_269 = "ED-269"
@@ -49,7 +49,7 @@ class GeozoneHttpsSource(ImplicitDict):
     """The format of the response expected from the source."""
 
 
-class GeozoneSourceResponseResult(StrEnum):
+class GeozoneSourceResponseResult(str, Enum):
     """The status of the Geozone source and the handling of its data by the USS.
     - `Activating`: the USS is processing the request and is currently activating the Geozone data.
     - `Ready`: the Geozone data has been successfully activated and the USS is ready to receive test requests.
@@ -82,12 +82,12 @@ class GeozoneSourceResponse(ImplicitDict):
     """Human-readable explanation of the result for debugging purpose only. This field is required when the result value is `Error`."""
 
 
-class UomDimensions(StrEnum):
+class UomDimensions(str, Enum):
     M = "M"
     FT = "FT"
 
 
-class VerticalReferenceType(StrEnum):
+class VerticalReferenceType(str, Enum):
     AGL = "AGL"
     AMSL = "AMSL"
 
@@ -95,7 +95,7 @@ class VerticalReferenceType(StrEnum):
 USpaceClass = str
 
 
-class Restriction(StrEnum):
+class Restriction(str, Enum):
     PROHIBITED = "PROHIBITED"
     REQ_AUTHORISATION = "REQ_AUTHORISATION"
     CONDITIONAL = "CONDITIONAL"
@@ -127,7 +127,7 @@ class ED269Filters(ImplicitDict):
     """If specified and non-empty, only select Geozones which are one of the specified restriction types."""
 
 
-class GeozonesCheckResultGeozone(StrEnum):
+class GeozonesCheckResultGeozone(str, Enum):
     """Indication of whether one or more applicable Geozones were selected according to the selection criteria of the corresponding check.
     * Present: One or more applicable Geozones were selected. * Absent: No applicable Geozones were selected. * UnsupportedFilter: Applicable Geozones could not be selected because one or more filter criteria are not supported by the USSP.  If this value is specified, `message` must be populated. * Error: An error or condition not enumerated above occurred.  If this value is specified, `message` must be populated.
     """
@@ -181,7 +181,7 @@ class GeozonesCheckRequest(ImplicitDict):
     checks: list[GeozonesCheck]
 
 
-class OperationID(StrEnum):
+class OperationID(str, Enum):
     GetStatus = "GetStatus"
     PutGeozoneSource = "PutGeozoneSource"
     GetGeozoneSourceStatus = "GetGeozoneSourceStatus"

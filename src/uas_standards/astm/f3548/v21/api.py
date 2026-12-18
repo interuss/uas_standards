@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from enum import StrEnum
+from enum import Enum
 
 from implicitdict import ImplicitDict, StringBasedDateTime
 
@@ -38,7 +38,7 @@ SubscriptionID = UUIDv4Format
 Key = list[EntityOVN]
 
 
-class TimeFormat(StrEnum):
+class TimeFormat(str, Enum):
     RFC3339 = "RFC3339"
 
 
@@ -49,7 +49,7 @@ class Time(ImplicitDict):
     format: TimeFormat = TimeFormat.RFC3339
 
 
-class RadiusUnits(StrEnum):
+class RadiusUnits(str, Enum):
     """FIXM-compatible units.  Only meters ("M") are acceptable for UTM."""
 
     M = "M"
@@ -63,13 +63,13 @@ class Radius(ImplicitDict):
     """FIXM-compatible units.  Only meters ("M") are acceptable for UTM."""
 
 
-class AltitudeReference(StrEnum):
+class AltitudeReference(str, Enum):
     """A code indicating the reference for a vertical distance. See AIXM 5.1 and FIXM 4.2.0. Currently, UTM only allows WGS84 with no immediate plans to allow other options. FIXM and AIXM allow for 'SFC' which is equivalent to AGL."""
 
     W84 = "W84"
 
 
-class AltitudeUnits(StrEnum):
+class AltitudeUnits(str, Enum):
     """The reference quantities used to express the value of altitude. See FIXM 4.2. Currently, UTM only allows meters with no immediate plans to allow other options."""
 
     M = "M"
@@ -125,7 +125,7 @@ UssBaseURL = str
 """The base URL of a USS implementation of part or all of the USS-USS API. Per the USS-USS API, the full URL of a particular resource can be constructed by appending, e.g., `/uss/v1/{resource}/{id}` to this base URL. Accordingly, this URL may not have a trailing '/' character."""
 
 
-class OperationalIntentState(StrEnum):
+class OperationalIntentState(str, Enum):
     """State of an operational intent.
     'Accepted': Operational intent is created and shared, but not yet in use; see standard text for more details.
     The create or update request for this operational intent reference must include a Key containing all OVNs for all relevant Entities.
@@ -153,7 +153,7 @@ Priority = int
 """Ordinal priority of the operational intent, as defined by the regulator.  Operational intents with lesser values are lower priority than all operational intents with greater values.  A lower-priority operational intent may not create a conflict with a higher-priority operational intent.  A higher-priority operational intent may create a conflict with a lower-priority operational intent.  The regulator specifies whether an operational intent may create a conflict with other operational intents of the same priority."""
 
 
-class PositionAccuracyVertical(StrEnum):
+class PositionAccuracyVertical(str, Enum):
     """Vertical error that is likely to be present in this reported position. This is the GVA enumeration from ADS-B, plus some finer values for UAS."""
 
     VAUnknown = "VAUnknown"
@@ -166,7 +166,7 @@ class PositionAccuracyVertical(StrEnum):
     VA1m = "VA1m"
 
 
-class PositionAccuracyHorizontal(StrEnum):
+class PositionAccuracyHorizontal(str, Enum):
     """Horizontal error that is likely to be present in this reported position. This is the NACp enumeration from ADS-B, plus 1m for a more complete range for UAS."""
 
     HAUnknown = "HAUnknown"
@@ -202,7 +202,7 @@ class Position(ImplicitDict):
     altitude: Altitude | None
 
 
-class VelocityUnitsSpeed(StrEnum):
+class VelocityUnitsSpeed(str, Enum):
     MetersPerSecond = "MetersPerSecond"
 
 
@@ -216,7 +216,7 @@ class Velocity(ImplicitDict):
     """Direction of flight expressed as a "True North-based" ground track angle. This value is provided in degrees East of North with a minimum resolution of 1 degree. A value of 360 indicates invalid, no value, or unknown."""
 
 
-class UssAvailabilityState(StrEnum):
+class UssAvailabilityState(str, Enum):
     """A USS is presumed to be in the Unknown state absent indication otherwise by a USS with availability arbitration scope.  Upon determination via availability arbitration, a USS is Down when it does not respond appropriately, and a Down USS may not perform the following operations in the DSS:
     * Create an operational intent in the Accepted or Activated states
     * Modify an operational intent whose new or unchanged state is Accepted or Activated
@@ -236,7 +236,7 @@ class SetUssAvailabilityStatusParameters(ImplicitDict):
     availability: UssAvailabilityState
 
 
-class ExchangeRecordRecorderRole(StrEnum):
+class ExchangeRecordRecorderRole(str, Enum):
     """A coded value that indicates the role of the logging USS: 'Client' (initiating a request to a remote USS) or 'Server' (handling a request from a remote USS)"""
 
     Client = "Client"
@@ -309,7 +309,7 @@ class PlanningRecord(ImplicitDict):
     """A free text description of the problem(s) encountered during this planning attempt."""
 
 
-class UserNotificationRecordNotificationTriggeringEvent(StrEnum):
+class UserNotificationRecordNotificationTriggeringEvent(str, Enum):
     """Requirement ID that pertains to the given notification"""
 
     GEN0400 = "GEN0400"
@@ -343,7 +343,7 @@ class UserNotificationRecord(ImplicitDict):
     """Requirement ID that pertains to the given notification"""
 
 
-class UserInputRecordInputTriggeringEvent(StrEnum):
+class UserInputRecordInputTriggeringEvent(str, Enum):
     """Requirement ID that pertains to the given notification"""
 
     OPIN0040 = "OPIN0040"
@@ -418,7 +418,7 @@ NOTE: >-
 """
 
 
-class CodeZoneType(StrEnum):
+class CodeZoneType(str, Enum):
     """A coded list of values which allows indicating that the definition of a UAS Zone is specifically customised for a particular UAS or operator."""
 
     COMMON = "COMMON"
@@ -466,7 +466,7 @@ CodeRestrictionType = str
 """An indication if flying in the zone is conditional, forbidden or unrestricted."""
 
 
-class CodeZoneReasonType(StrEnum):
+class CodeZoneReasonType(str, Enum):
     """A coded indication of a reason that justifies the existence of an UAS Zone"""
 
     AIR_TRAFFIC = "AIR_TRAFFIC"
@@ -497,7 +497,7 @@ Acceptable values:
 """
 
 
-class CodeAuthorityRole(StrEnum):
+class CodeAuthorityRole(str, Enum):
     """A coded list of values indicating the role that an authority has in relation with the UAS zone."""
 
     AUTHORIZATION = "AUTHORIZATION"
@@ -1076,7 +1076,7 @@ class GetConstraintDetailsResponse(ImplicitDict):
     constraint: Constraint
 
 
-class OperationID(StrEnum):
+class OperationID(str, Enum):
     QueryOperationalIntentReferences = "queryOperationalIntentReferences"
     GetOperationalIntentReference = "getOperationalIntentReference"
     CreateOperationalIntentReference = "createOperationalIntentReference"
