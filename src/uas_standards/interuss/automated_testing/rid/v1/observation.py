@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from enum import StrEnum
+from enum import Enum
 
 from implicitdict import ImplicitDict
 
@@ -14,7 +14,7 @@ API_VERSION = "0.3.0"
 """Version of Remote ID Display Data Observation OpenAPI specification from which the objects in this package were generated."""
 
 
-class UAType(StrEnum):
+class UAType(str, Enum):
     """The UA Type can help infer performance, speed, and duration of flights, for example, a
     "fixed wing" can generally fly in a forward direction only (as compared to a multi-rotor).
     This can also help differentiate aircraft types without sharing operationally sensitive
@@ -51,7 +51,7 @@ TimestampAccuracy = float
 """Declaration of timestamp accuracy, which is the largest difference between Timestamp and true time of applicability for any of the following fields: Latitude, Longitude, Geodetic Altitude, Pressure Altitude of Position, Height. to determine time of applicability of the location data provided.  Expressed in seconds, precise to 1/10ths of seconds. The accuracy reflects the 95% uncertainty bound value for the timestamp."""
 
 
-class RIDOperationalStatus(StrEnum):
+class RIDOperationalStatus(str, Enum):
     """Indicates operational status of associated aircraft."""
 
     Undeclared = "Undeclared"
@@ -69,7 +69,7 @@ RIDSpeed = float
 """Ground speed of flight in meters per second."""
 
 
-class SpeedAccuracy(StrEnum):
+class SpeedAccuracy(str, Enum):
     """Provides quality/containment on horizontal ground speed.
 
     `SAUnknown`: Unknown speed accuracy
@@ -105,7 +105,7 @@ Latitude = float
 """Degrees of latitude north of the equator, with reference to the WGS84 ellipsoid."""
 
 
-class OperatorAltitudeAltitudeType(StrEnum):
+class OperatorAltitudeAltitudeType(str, Enum):
     """Source of data for the altitude field."""
 
     Takeoff = "Takeoff"
@@ -117,14 +117,14 @@ Altitude = float
 """An altitude, in meters, above the WGS84 ellipsoid."""
 
 
-class UAClassificationEUCategory(StrEnum):
+class UAClassificationEUCategory(str, Enum):
     EUCategoryUndefined = "EUCategoryUndefined"
     Open = "Open"
     Specific = "Specific"
     Certified = "Certified"
 
 
-class UAClassificationEUClass(StrEnum):
+class UAClassificationEUClass(str, Enum):
     EUClassUndefined = "EUClassUndefined"
     Class0 = "Class0"
     Class1 = "Class1"
@@ -142,7 +142,7 @@ UAClassificationEU = dict
 """
 
 
-class HorizontalAccuracy(StrEnum):
+class HorizontalAccuracy(str, Enum):
     """This is based on ADS-B NACp (plus the one extra increment).
 
     `HAUnknown`: Unknown horizontal accuracy
@@ -190,7 +190,7 @@ class HorizontalAccuracy(StrEnum):
     HA1m = "HA1m"
 
 
-class VerticalAccuracy(StrEnum):
+class VerticalAccuracy(str, Enum):
     """This is based on ADS-B Geodetic Vertical Accuracy (GVA) (plus the three extra increments)
 
     `VAUnknown`: Unknown vertical accuracy
@@ -220,14 +220,14 @@ class VerticalAccuracy(StrEnum):
     VA1m = "VA1m"
 
 
-class AltitudeReference(StrEnum):
+class AltitudeReference(str, Enum):
     W84 = "W84"
     EGM96 = "EGM96"
     EGM2008 = "EGM2008"
     Other = "Other"
 
 
-class RIDHeightReference(StrEnum):
+class RIDHeightReference(str, Enum):
     """The reference datum above which the height is reported."""
 
     TakeoffLocation = "TakeoffLocation"
@@ -383,7 +383,7 @@ class GetDisplayDataResponse(ImplicitDict):
     """Current information for sets of discovered flights whose precise locations are not known."""
 
 
-class OperationID(StrEnum):
+class OperationID(str, Enum):
     GetDisplayData = "getDisplayData"
     GetDetails = "getDetails"
 

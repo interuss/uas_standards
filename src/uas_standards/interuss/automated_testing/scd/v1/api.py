@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from enum import StrEnum
+from enum import Enum
 
 from implicitdict import ImplicitDict, StringBasedDateTime
 
@@ -14,7 +14,7 @@ API_VERSION = "0.2.2"
 """Version of Strategic Coordination Test Data Injection OpenAPI specification from which the objects in this package were generated."""
 
 
-class StatusResponseStatus(StrEnum):
+class StatusResponseStatus(str, Enum):
     """The status of the USS automated testing interface.
     - `Starting`: the USS is starting and the automated test driver should wait before sending requests.
     - `Ready`: the USS is ready to receive test requests.
@@ -39,7 +39,7 @@ UUIDv4Format = str
 EntityID = UUIDv4Format
 
 
-class TimeFormat(StrEnum):
+class TimeFormat(str, Enum):
     RFC3339 = "RFC3339"
 
 
@@ -50,7 +50,7 @@ class Time(ImplicitDict):
     format: TimeFormat = TimeFormat.RFC3339
 
 
-class RadiusUnits(StrEnum):
+class RadiusUnits(str, Enum):
     """FIXM-compatible units.  Only meters ("M") are acceptable for UTM."""
 
     M = "M"
@@ -64,13 +64,13 @@ class Radius(ImplicitDict):
     """FIXM-compatible units.  Only meters ("M") are acceptable for UTM."""
 
 
-class AltitudeReference(StrEnum):
+class AltitudeReference(str, Enum):
     """A code indicating the reference for a vertical distance. See AIXM 5.1 and FIXM 4.2.0. Currently, UTM only allows WGS84 with no immediate plans to allow other options. FIXM and AIXM allow for 'SFC' which is equivalent to AGL."""
 
     W84 = "W84"
 
 
-class AltitudeUnits(StrEnum):
+class AltitudeUnits(str, Enum):
     """The reference quantities used to express the value of altitude. See FIXM 4.2. Currently, UTM only allows meters with no immediate plans to allow other options."""
 
     M = "M"
@@ -111,7 +111,7 @@ class Circle(ImplicitDict):
     radius: Radius | None
 
 
-class OperationalIntentState(StrEnum):
+class OperationalIntentState(str, Enum):
     """State of an operational intent. 'Accepted': Operational intent is created and shared, but not yet in use; see standard text for more details. The create or update request for this operational intent reference must include a Key containing all OVNs for all relevant Entities. 'Activated': Operational intent is in active use; see standard text for more details. The create or update request for this operational intent reference must include a Key containing all OVNs for all relevant Entities. 'Nonconforming': UA is temporarily outside its volumes, but the situation is expected to be recoverable; see standard text for more details. In this state, the `/uss/v1/operational_intents/{entityid}/telemetry` USS-USS endpoint should respond, if available, to queries from USS peers.  The create or update request for this operational intent may omit a Key in this case because the operational intent is being adjusted as flown and cannot necessarily deconflict. 'Contingent': UA is considered unrecoverably unable to conform with its coordinate operational intent; see standard text for more details. This state must transition to Ended.  In this state, the `/uss/v1/operational_intents/{entityid}/telemetry` USS-USS endpoint should respond, if available, to queries from USS peers.  The create or update request for this operational intent may omit a Key in this case because the operational intent is being adjusted as flown and cannot necessarily deconflict."""
 
     Accepted = "Accepted"
@@ -124,7 +124,7 @@ Priority = int
 """Ordinal priority of the operational intent, as defined by the regulator.  Operational intents with lesser values are lower priority than all operational intents with greater values.  A lower-priority operational intent may not create a conflict with a higher-priority operational intent.  A higher-priority operational intent may create a conflict with a lower-priority operational intent.  The regulator specifies whether an operational intent may create a conflict with other operational intents of the same priority."""
 
 
-class FlightAuthorisationDataOperationCategory(StrEnum):
+class FlightAuthorisationDataOperationCategory(str, Enum):
     """Category of UAS operation (‘open’, ‘specific’, ‘certified’) as defined in COMMISSION DELEGATED REGULATION (EU) 2019/945. Required by ANNEX IV of COMMISSION IMPLEMENTING REGULATION (EU) 2021/664, paragraph 4."""
 
     Unknown = "Unknown"
@@ -133,7 +133,7 @@ class FlightAuthorisationDataOperationCategory(StrEnum):
     Certified = "Certified"
 
 
-class OperationMode(StrEnum):
+class OperationMode(str, Enum):
     """Specify if the operation is a `VLOS` or `BVLOS` operation. Required by ANNEX IV of COMMISSION IMPLEMENTING REGULATION (EU) 2021/664, paragraph 2."""
 
     Undeclared = "Undeclared"
@@ -141,7 +141,7 @@ class OperationMode(StrEnum):
     Bvlos = "Bvlos"
 
 
-class UASClass(StrEnum):
+class UASClass(str, Enum):
     """Specify the class of the UAS to be flown, the specifition matches EASA class identification label categories. UAS aircraft class as defined in COMMISSION DELEGATED REGULATION (EU) 2019/945 (C0 to C4) and COMMISSION DELEGATED REGULATION (EU) 2020/1058 (C5 and C6). This field is required by ANNEX IV of COMMISSION IMPLEMENTING REGULATION (EU) 2021/664, paragraph 4."""
 
     Other = "Other"
@@ -154,7 +154,7 @@ class UASClass(StrEnum):
     C6 = "C6"
 
 
-class InjectFlightResponseResult(StrEnum):
+class InjectFlightResponseResult(str, Enum):
     """The result of the flight submission. If any option other than `Planned` or `ReadyToFly` is specified, the `notes` field should be populated with the reason for the unsuccessful outcome.
 
     - `Planned`: The flight submission data was valid and the flight was successfully processed by the USS and is now authorized.
@@ -202,7 +202,7 @@ class InjectFlightResponse(ImplicitDict):
     """The id of the operational intent communicated to the DSS. This value is only required when the result of the flight submission is `Planned`."""
 
 
-class DeleteFlightResponseResult(StrEnum):
+class DeleteFlightResponseResult(str, Enum):
     """The result of attempted flight cancellation/closure
 
     - `Closed`: The flight was closed successfully by the USS and is now out of the UTM system.
@@ -242,7 +242,7 @@ class ClearAreaResponse(ImplicitDict):
     outcome: ClearAreaOutcome
 
 
-class Capability(StrEnum):
+class Capability(str, Enum):
     """Capability of a USS.
 
     `FlightAuthorisationValidation`: USS supports EU flight authorisation
@@ -372,7 +372,7 @@ class ClearAreaRequest(ImplicitDict):
     """The USS should cancel and remove any flight where any part of that flight intersects this area."""
 
 
-class OperationID(StrEnum):
+class OperationID(str, Enum):
     GetStatus = "getStatus"
     GetCapabilities = "getCapabilities"
     InjectFlight = "injectFlight"

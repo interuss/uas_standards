@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from enum import StrEnum
+from enum import Enum
 
 from implicitdict import ImplicitDict, StringBasedDateTime
 
@@ -52,7 +52,7 @@ class RIDAuthData(ImplicitDict):
     """Authentication data in form specified by `format`."""
 
 
-class HorizontalAccuracy(StrEnum):
+class HorizontalAccuracy(str, Enum):
     """This is the NACp enumeration from ADS-B, plus 1m for a more complete range for UAs.
 
     `HAUnknown`: Unknown horizontal accuracy
@@ -100,7 +100,7 @@ class HorizontalAccuracy(StrEnum):
     HA1m = "HA1m"
 
 
-class VerticalAccuracy(StrEnum):
+class VerticalAccuracy(str, Enum):
     """This is the GVA enumeration from ADS-B, plus some finer values for UAs.
 
     `VAUnknown`: Unknown vertical accuracy
@@ -137,7 +137,7 @@ class ErrorResponse(ImplicitDict):
     """Human-readable message indicating what error occurred and/or why."""
 
 
-class SpeedAccuracy(StrEnum):
+class SpeedAccuracy(str, Enum):
     """This is the same enumeration scale and values from ADS-B NACv.
 
     `SAUnknown`: Unknown speed accuracy
@@ -168,7 +168,7 @@ All of the requirements and clarifications for GeoPolygon apply to GeoPolygonStr
 """
 
 
-class RIDHeightReference(StrEnum):
+class RIDHeightReference(str, Enum):
     """The reference datum above which the height is reported."""
 
     TakeoffLocation = "TakeoffLocation"
@@ -228,7 +228,7 @@ class SubscriptionCallbacks(ImplicitDict):
     """If specified, other clients will be instructed by the DSS to call this endpoint when an Identification Service Area relevant to this Subscription is created, modified, or deleted.  Must implement PUT and DELETE according to the `/uss/identification_service_areas/{id}` path API."""
 
 
-class RIDOperationalStatus(StrEnum):
+class RIDOperationalStatus(str, Enum):
     """Indicates operational status of associated aircraft."""
 
     Undeclared = "Undeclared"
@@ -282,7 +282,7 @@ class Subscription(ImplicitDict):
     version: Version
 
 
-class RIDAircraftType(StrEnum):
+class RIDAircraftType(str, Enum):
     """Type of aircraft for the purposes of remote ID.
 
     `VTOL` is a fixed wing aircraft that can take off vertically.  `Helicopter` includes multirotor.
@@ -631,7 +631,7 @@ class GetFlightsResponse(ImplicitDict):
     """A list of all flights that have been within the requested area within the remote ID retention period.  This includes flights that are not currently within the requested area, but were within the requested area within the remote ID retention period."""
 
 
-class OperationID(StrEnum):
+class OperationID(str, Enum):
     SearchIdentificationServiceAreas = "searchIdentificationServiceAreas"
     GetIdentificationServiceArea = "getIdentificationServiceArea"
     CreateIdentificationServiceArea = "createIdentificationServiceArea"

@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from enum import StrEnum
+from enum import Enum
 
 from implicitdict import ImplicitDict, StringBasedDateTime
 
@@ -14,7 +14,7 @@ API_VERSION = "2.1.0"
 """Version of Standard Remote ID API Interfaces OpenAPI specification from which the objects in this package were generated."""
 
 
-class TimeFormat(StrEnum):
+class TimeFormat(str, Enum):
     RFC3339 = "RFC3339"
 
 
@@ -25,7 +25,7 @@ class Time(ImplicitDict):
     format: TimeFormat = TimeFormat.RFC3339
 
 
-class RadiusUnits(StrEnum):
+class RadiusUnits(str, Enum):
     """FIXM-compatible units.  Only meters ("M") are acceptable for UTM."""
 
     M = "M"
@@ -88,7 +88,7 @@ class RIDAuthData(ImplicitDict):
     """Authentication data in form specified by `format`."""
 
 
-class HorizontalAccuracy(StrEnum):
+class HorizontalAccuracy(str, Enum):
     """This is based on ADS-B NACp (plus the one extra increment).
 
     `HAUnknown`: Unknown horizontal accuracy
@@ -136,7 +136,7 @@ class HorizontalAccuracy(StrEnum):
     HA1m = "HA1m"
 
 
-class VerticalAccuracy(StrEnum):
+class VerticalAccuracy(str, Enum):
     """This is based on ADS-B Geodetic Vertical Accuracy (GVA) (plus the three extra increments)
 
     `VAUnknown`: Unknown vertical accuracy
@@ -173,7 +173,7 @@ class ErrorResponse(ImplicitDict):
     """Human-readable message indicating what error occurred and/or why."""
 
 
-class SpeedAccuracy(StrEnum):
+class SpeedAccuracy(str, Enum):
     """Provides quality/containment on horizontal ground speed.
 
     `SAUnknown`: Unknown speed accuracy
@@ -208,7 +208,7 @@ All of the requirements and clarifications for Polygon apply to GeoPolygonString
 """
 
 
-class RIDHeightReference(StrEnum):
+class RIDHeightReference(str, Enum):
     """The reference datum above which the height is reported."""
 
     TakeoffLocation = "TakeoffLocation"
@@ -241,13 +241,13 @@ class LatLngPoint(ImplicitDict):
     lat: Latitude
 
 
-class AltitudeReference(StrEnum):
+class AltitudeReference(str, Enum):
     """A code indicating the reference for a vertical distance. See AIXM 5.1 and FIXM 4.2.0. Currently, UTM only allows WGS84 with no immediate plans to allow other options. FIXM and AIXM allow for 'SFC' which is equivalent to AGL."""
 
     W84 = "W84"
 
 
-class AltitudeUnits(StrEnum):
+class AltitudeUnits(str, Enum):
     """The reference quantities used to express the value of altitude. See FIXM 4.2. Currently, UTM only allows meters with no immediate plans to allow other options."""
 
     M = "M"
@@ -270,7 +270,7 @@ class Polygon(ImplicitDict):
     vertices: list[LatLngPoint]
 
 
-class RIDOperationalStatus(StrEnum):
+class RIDOperationalStatus(str, Enum):
     """Operational Status indicates whether the associated UA is on the ground, airborne, or in an
     emergency situation, or the Remote ID system has failed. The emergency status takes
     precedence over the other status modes. This status can be used for filtering purposes.
@@ -314,7 +314,7 @@ class UASID(ImplicitDict):
     specific_session_id: SpecificSessionID | None
 
 
-class OperatorLocationAltitudeType(StrEnum):
+class OperatorLocationAltitudeType(str, Enum):
     """Source of data for the altitude field."""
 
     Takeoff = "Takeoff"
@@ -335,14 +335,14 @@ class OperatorLocation(ImplicitDict):
     """Source of data for the altitude field."""
 
 
-class UAClassificationEUCategory(StrEnum):
+class UAClassificationEUCategory(str, Enum):
     EUCategoryUndefined = "EUCategoryUndefined"
     Open = "Open"
     Specific = "Specific"
     Certified = "Certified"
 
 
-class UAClassificationEUClass(StrEnum):
+class UAClassificationEUClass(str, Enum):
     EUClassUndefined = "EUClassUndefined"
     Class0 = "Class0"
     Class1 = "Class1"
@@ -382,7 +382,7 @@ class RIDFlightDetails(ImplicitDict):
     auth_data: RIDAuthData | None
 
 
-class UAType(StrEnum):
+class UAType(str, Enum):
     """The UA Type can help infer performance, speed, and duration of flights, for example, a
     "fixed wing" can generally fly in a forward direction only (as compared to a multi-rotor).
     This can also help differentiate aircraft types without sharing operationally sensitive
@@ -795,7 +795,7 @@ class GetFlightsResponse(ImplicitDict):
     """The requested view is entirely outside any remote ID service provision areas (Identification Service Area volumes) this provider has.  A display provider receiving this response should discontinue polling for this endpoint for the view port requested until otherwise directed by DSS interactions."""
 
 
-class OperationID(StrEnum):
+class OperationID(str, Enum):
     SearchIdentificationServiceAreas = "searchIdentificationServiceAreas"
     GetIdentificationServiceArea = "getIdentificationServiceArea"
     CreateIdentificationServiceArea = "createIdentificationServiceArea"
