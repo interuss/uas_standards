@@ -1,19 +1,19 @@
 import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 import arrow
 from implicitdict import ImplicitDict, StringBasedDateTime
 
 
-class Restriction(str, Enum):
+class Restriction(StrEnum):
     PROHIBITED = "PROHIBITED"
     REQ_AUTHORISATION = "REQ_AUTHORISATION"
     CONDITIONAL = "CONDITIONAL"
     NO_RESTRICTION = "NO_RESTRICTION"
 
 
-class Reason(str, Enum):
+class Reason(StrEnum):
     AIR_TRAFFIC = "AIR_TRAFFIC"
     SENSITIVE = "SENSITIVE"
     PRIVACY = "PRIVACY"
@@ -25,12 +25,12 @@ class Reason(str, Enum):
     OTHER = "OTHER"
 
 
-class YESNO(str, Enum):
+class YESNO(StrEnum):
     YES = "YES"
     NO = "NO"
 
 
-class Purpose(str, Enum):
+class Purpose(StrEnum):
     AUTHORIZATION = "AUTHORIZATION"
     NOTIFICATION = "NOTIFICATION"
     INFORMATION = "INFORMATION"
@@ -47,12 +47,12 @@ class UASZoneAuthority(ImplicitDict):
     intervalBefore: str | None
 
 
-class VerticalReferenceType(str, Enum):
+class VerticalReferenceType(StrEnum):
     AGL = "AGL"
     AMSL = "AMSL"
 
 
-class HorizontalProjectionType(str, Enum):
+class HorizontalProjectionType(StrEnum):
     Circle = "Circle"
     Polygon = "Polygon"
 
@@ -66,7 +66,7 @@ class CircleOrPolygonType(ImplicitDict):
     )  # List of polygons -> List of points: min 4 items -> Coordinates: lat, lng
 
 
-class UomDimensions(str, Enum):
+class UomDimensions(StrEnum):
     M = "M"
     FT = "FT"
 
@@ -80,7 +80,7 @@ class UASZoneAirspaceVolume(ImplicitDict):
     horizontalProjection: CircleOrPolygonType
 
 
-class WeekDateType(str, Enum):
+class WeekDateType(StrEnum):
     MON = "MON"
     TUE = "TUE"
     WED = "WED"

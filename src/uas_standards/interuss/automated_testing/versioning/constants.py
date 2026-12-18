@@ -1,5 +1,5 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Scope(str, Enum):
+class Scope(StrEnum):
     ReadSystemVersions = "interuss.versioning.read_system_versions"

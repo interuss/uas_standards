@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Scope(str, Enum):
+class Scope(StrEnum):
     PoolStatusRead = "interuss.pool_status.read"
     PoolStatusHeartbeatWrite = "interuss.pool_status.heartbeat.write"
