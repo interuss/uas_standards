@@ -58,6 +58,7 @@ openapi_conversion = [
 
 [tool.uv]
 exclude-newer = "P7D"
+exclude-newer-package = { implicitdict = false }
 
 [tool.ruff]
 target-version = "py311"
