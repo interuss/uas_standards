@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Scope(str, Enum):
+class Scope(StrEnum):
     Read = "dss.read.identification_service_areas"
     Write = "dss.write.identification_service_areas"
 

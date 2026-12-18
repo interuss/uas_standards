@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from implicitdict import ImplicitDict, StringBasedDateTime
 
@@ -17,7 +17,7 @@ FlightPlanID = str
 """String identifying a user flight plan.  Format matches a version-4 UUID according to RFC 4122."""
 
 
-class StatusResponseStatus(str, Enum):
+class StatusResponseStatus(StrEnum):
     """The status of this automated testing interface.
     - `Starting`: the interface is starting and the automated test driver should wait before sending requests.
     - `Ready`: the interface is ready to receive test requests.
@@ -45,7 +45,7 @@ class FlightPlanAdditionalInformation(ImplicitDict):
     """Any information relevant to a particular jurisdiction or use case not described in the standard schema. The keys and values must be agreed upon between the test designers and test participants."""
 
 
-class BasicFlightPlanInformationUsageState(str, Enum):
+class BasicFlightPlanInformationUsageState(StrEnum):
     """User's current usage of the flight plan.
     `Planned`: The user intends to fly according to this flight plan, but is not currently using the defined
       area with an active UAS.
@@ -65,7 +65,7 @@ greater level of privacy to the operator. Defined, for instance, in ASTM F3411.
 """
 
 
-class ExecutionStyle(str, Enum):
+class ExecutionStyle(StrEnum):
     """The style of execution of a specified flight planning action that the operator would like the USS to perform.
 
     - `Hypothetical`: The user does not want the USS to actually perform any action regarding the actual flight plan.  Instead, the user would like to know the likely outcome if the action were hypothetically attempted.  The response to this request will not refer to an actual flight plan, or an actual state change in an existing flight plan, but rather a hypothetical flight plan or a hypothetical change to an existing flight plan.
@@ -80,7 +80,7 @@ class ExecutionStyle(str, Enum):
     InReality = "InReality"
 
 
-class PlanningActivityResult(str, Enum):
+class PlanningActivityResult(StrEnum):
     """The result of a flight planning activity.
 
     - `Completed`: The user's flight plan has been updated according to the situation specified by the user.
@@ -98,7 +98,7 @@ class PlanningActivityResult(str, Enum):
     NotSupported = "NotSupported"
 
 
-class FlightPlanStatus(str, Enum):
+class FlightPlanStatus(StrEnum):
     """The status of the user's flight plan.
 
     - `NotPlanned`: The USS has not created an authorized flight plan for the user.
@@ -119,7 +119,7 @@ class FlightPlanStatus(str, Enum):
     Closed = "Closed"
 
 
-class AdvisoryInclusion(str, Enum):
+class AdvisoryInclusion(StrEnum):
     """Indication of whether any advisories or conditions were provided to the user along with the result of an associated flight planning attempt.
 
     - `Unknown`: It is unknown or irrelevant whether advisories or conditions were provided to the user
@@ -167,7 +167,7 @@ class ClearAreaResponse(ImplicitDict):
     outcome: ClearAreaOutcome
 
 
-class UAType(str, Enum):
+class UAType(StrEnum):
     """The UA Type can help infer performance, speed, and duration of flights, for example, a
     "fixed wing" can generally fly in a forward direction only (as compared to a multi-rotor).
 
@@ -207,14 +207,14 @@ class UASRegistrationNumber(ImplicitDict):
     """Authority-assigned number or identifier."""
 
 
-class UAClassificationEUCategory(str, Enum):
+class UAClassificationEUCategory(StrEnum):
     EUCategoryUndefined = "EUCategoryUndefined"
     Open = "Open"
     Specific = "Specific"
     Certified = "Certified"
 
 
-class UAClassificationEUClass(str, Enum):
+class UAClassificationEUClass(StrEnum):
     EUClassUndefined = "EUClassUndefined"
     Class0 = "Class0"
     Class1 = "Class1"
@@ -255,7 +255,7 @@ Latitude = float
 """Degrees of latitude north of the equator, with reference to the WGS84 ellipsoid."""
 
 
-class AltitudeReference(str, Enum):
+class AltitudeReference(StrEnum):
     """A code indicating the reference for a vertical distance. See AIXM 5.1 and FIXM 4.2.0 for W84 and SFC."""
 
     W84 = "W84"
@@ -263,7 +263,7 @@ class AltitudeReference(str, Enum):
     Takeoff = "Takeoff"
 
 
-class AltitudeUnits(str, Enum):
+class AltitudeUnits(StrEnum):
     """The reference quantities used to express the value of altitude. See FIXM 4.2. Currently, UTM only allows meters with no immediate plans to allow other options."""
 
     M = "M"
@@ -280,7 +280,7 @@ class Altitude(ImplicitDict):
     """The reference quantities used to express the value of altitude. See FIXM 4.2. Currently, UTM only allows meters with no immediate plans to allow other options."""
 
 
-class TimeFormat(str, Enum):
+class TimeFormat(StrEnum):
     RFC3339 = "RFC3339"
 
 
@@ -291,7 +291,7 @@ class Time(ImplicitDict):
     format: TimeFormat = TimeFormat.RFC3339
 
 
-class HorizontalAccuracy(str, Enum):
+class HorizontalAccuracy(StrEnum):
     """This is the NACp enumeration from ADS-B, plus 1m for a more complete range for UAs.
 
     `HAUnknown`: Unknown horizontal accuracy
@@ -339,7 +339,7 @@ class HorizontalAccuracy(str, Enum):
     HA1m = "HA1m"
 
 
-class VerticalAccuracy(str, Enum):
+class VerticalAccuracy(StrEnum):
     """This is the GVA enumeration from ADS-B, plus some finer values for UAs.
 
     `VAUnknown`: Unknown vertical accuracy
@@ -369,7 +369,7 @@ class VerticalAccuracy(str, Enum):
     VA1m = "VA1m"
 
 
-class OperationalStatus(str, Enum):
+class OperationalStatus(StrEnum):
     """Indicates operational status of associated aircraft.
     * `Undeclared`: The system does not support acquisition of knowledge about the status of the aircraft.
     * `Ground`: The aircraft is reporting status but is not airborne.
@@ -385,7 +385,7 @@ class OperationalStatus(str, Enum):
     Unknown = "Unknown"
 
 
-class FunctionalState(str, Enum):
+class FunctionalState(StrEnum):
     """Functional state of the user's UAS associated with this flight plan.
 
     - `Nominal`: The user or UAS reports or implies that it is performing nominally, or has not indicated
@@ -407,7 +407,7 @@ class FunctionalState(str, Enum):
     NotSpecified = "NotSpecified"
 
 
-class SpeedAccuracy(str, Enum):
+class SpeedAccuracy(StrEnum):
     """This is the same enumeration scale and values from ADS-B NACv.
 
     `SAUnknown`: Unknown speed accuracy
@@ -435,7 +435,7 @@ Priority = int
 """Ordinal priority of the operational intent, as defined in ASTM F3548-21."""
 
 
-class FlightAuthorisationDataOperationCategory(str, Enum):
+class FlightAuthorisationDataOperationCategory(StrEnum):
     """Category of UAS operation (‘open’, ‘specific’, ‘certified’) as defined in COMMISSION DELEGATED REGULATION (EU) 2019/945. Required by ANNEX IV of COMMISSION IMPLEMENTING REGULATION (EU) 2021/664, paragraph 4."""
 
     Unknown = "Unknown"
@@ -444,7 +444,7 @@ class FlightAuthorisationDataOperationCategory(str, Enum):
     Certified = "Certified"
 
 
-class OperationMode(str, Enum):
+class OperationMode(StrEnum):
     """Specify if the operation is a `VLOS` or `BVLOS` operation. Required by ANNEX IV of COMMISSION IMPLEMENTING REGULATION (EU) 2021/664, paragraph 2."""
 
     Undeclared = "Undeclared"
@@ -452,7 +452,7 @@ class OperationMode(str, Enum):
     Bvlos = "Bvlos"
 
 
-class UASClass(str, Enum):
+class UASClass(StrEnum):
     """Specify the class of the UAS to be flown, the specifition matches EASA class identification label categories. UAS aircraft class as defined in COMMISSION DELEGATED REGULATION (EU) 2019/945 (C0 to C4) and COMMISSION DELEGATED REGULATION (EU) 2020/1058 (C5 and C6). This field is required by ANNEX IV of COMMISSION IMPLEMENTING REGULATION (EU) 2021/664, paragraph 4."""
 
     Other = "Other"
@@ -465,7 +465,7 @@ class UASClass(str, Enum):
     C6 = "C6"
 
 
-class RPAS26FlightDetailsOperatorType(str, Enum):
+class RPAS26FlightDetailsOperatorType(StrEnum):
     """The type of operator."""
 
     Recreational = "Recreational"
@@ -473,7 +473,7 @@ class RPAS26FlightDetailsOperatorType(str, Enum):
     ReOC = "ReOC"
 
 
-class RPAS26FlightDetailsAircraftType(str, Enum):
+class RPAS26FlightDetailsAircraftType(StrEnum):
     """Type of vehicle being used as per ASTM F3411-22a."""
 
     NotDeclared = "NotDeclared"
@@ -494,7 +494,7 @@ class RPAS26FlightDetailsAircraftType(str, Enum):
     Other = "Other"
 
 
-class RPAS26FlightDetailsFlightProfile(str, Enum):
+class RPAS26FlightDetailsFlightProfile(StrEnum):
     """Type of flight profile."""
 
     AutomatedGrid = "AutomatedGrid"
@@ -530,7 +530,7 @@ class RPAS26FlightDetails(ImplicitDict):
     """Operator number."""
 
 
-class RadiusUnits(str, Enum):
+class RadiusUnits(StrEnum):
     """FIXM-compatible units.  Only meters ("M") are acceptable for UTM."""
 
     M = "M"
@@ -870,7 +870,7 @@ class UpsertFlightPlanResponse(ImplicitDict):
     """Nature of advisories included in the response to the user regarding their attempt to perform this flight planning activity."""
 
 
-class OperationID(str, Enum):
+class OperationID(StrEnum):
     GetStatus = "GetStatus"
     ClearArea = "ClearArea"
     UpsertFlightPlan = "UpsertFlightPlan"

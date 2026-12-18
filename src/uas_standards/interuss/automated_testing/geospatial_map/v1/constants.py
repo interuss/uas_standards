@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Scope(str, Enum):
+class Scope(StrEnum):
     DirectAutomatedTest = "interuss.geospatial_map.direct_automated_test"
     Query = "interuss.geospatial_map.query"

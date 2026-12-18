@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from implicitdict import ImplicitDict, StringBasedDateTime
 
@@ -17,7 +17,7 @@ UUIDv4Format = str
 """String whose format matches a version-4 UUID according to RFC 4122."""
 
 
-class StatusResponseStatus(str, Enum):
+class StatusResponseStatus(StrEnum):
     """The status of this automated testing interface.
     - `Starting`: the interface is starting and the automated test driver should wait before sending requests.
     - `Ready`: the interface is ready to receive test requests.
@@ -41,7 +41,7 @@ class StatusResponse(ImplicitDict):
     """Indication of the API version implemented at this URL.  Must be "v0.2.2" when implementing this version of the API."""
 
 
-class GeospatialHttpsSourceFormat(str, Enum):
+class GeospatialHttpsSourceFormat(StrEnum):
     """The format of the response expected from the source."""
 
     ED_269 = "ED-269"
@@ -55,7 +55,7 @@ class GeospatialHttpsSource(ImplicitDict):
     """The format of the response expected from the source."""
 
 
-class GeospatialDataSourceStatusStatus(str, Enum):
+class GeospatialDataSourceStatusStatus(StrEnum):
     """The status of the Geospatial source and the handling of its data by the USS.
     - `Activating`: the USS is processing the request and is currently activating the geospatial data.
     - `Ready`: the geospatial data has been successfully activated and the USS is ready to receive test requests.
@@ -102,7 +102,7 @@ class ListGeospatialDataSourcesResponse(ImplicitDict):
     data_sources: list[GeospatialDataSourceStatus] | None
 
 
-class GeospatialFeatureFilterSetResultingOperationalImpact(str, Enum):
+class GeospatialFeatureFilterSetResultingOperationalImpact(StrEnum):
     """If specified, only select geospatial features that would cause the specified outcome if a user attempted to plan a flight applicable to all the other criteria in this filter set.
     'Block': The geospatial feature would cause rejection of that flight (the USS would decline to plan the
       flight).
@@ -118,7 +118,7 @@ class GeospatialFeatureFilterSetResultingOperationalImpact(str, Enum):
     BlockOrAdvise = "BlockOrAdvise"
 
 
-class GeospatialMapCheckResultFeaturesSelectionOutcome(str, Enum):
+class GeospatialMapCheckResultFeaturesSelectionOutcome(StrEnum):
     """Indication of whether one or more applicable geospatial features were selected according to the selection criteria of the corresponding check.
     - `Present`: One or more applicable geospatial features were selected.
     - `Absent`: No applicable geospatial features were selected.
@@ -145,14 +145,14 @@ class GeospatialMapCheckResult(ImplicitDict):
     """A human-readable description of why the unsuccessful `featuresSelectionOutcome` was reported.  Should only be populated when appropriate according to the value of the `featuresSelectionOutcome` field."""
 
 
-class AltitudeReference(str, Enum):
+class AltitudeReference(StrEnum):
     """A code indicating the reference for a vertical distance. See AIXM 5.1 and FIXM 4.2.0."""
 
     W84 = "W84"
     SFC = "SFC"
 
 
-class AltitudeUnits(str, Enum):
+class AltitudeUnits(StrEnum):
     """The reference quantities used to express the value of altitude. See FIXM 4.2."""
 
     M = "M"
@@ -178,7 +178,7 @@ Latitude = float
 """Degrees of latitude north of the equator, with reference to the WGS84 ellipsoid."""
 
 
-class RadiusUnits(str, Enum):
+class RadiusUnits(StrEnum):
     """FIXM-compatible units.  Only meters ("M") are acceptable for UTM."""
 
     M = "M"
@@ -192,7 +192,7 @@ class Radius(ImplicitDict):
     """FIXM-compatible units.  Only meters ("M") are acceptable for UTM."""
 
 
-class TimeFormat(str, Enum):
+class TimeFormat(StrEnum):
     RFC3339 = "RFC3339"
 
 
@@ -206,7 +206,7 @@ class Time(ImplicitDict):
 USpaceClass = str
 
 
-class Restriction(str, Enum):
+class Restriction(StrEnum):
     PROHIBITED = "PROHIBITED"
     REQ_AUTHORISATION = "REQ_AUTHORISATION"
     CONDITIONAL = "CONDITIONAL"
@@ -336,7 +336,7 @@ class GeospatialMapQueryRequest(ImplicitDict):
     checks: list[GeospatialMapCheck]
 
 
-class OperationID(str, Enum):
+class OperationID(StrEnum):
     GetStatus = "GetStatus"
     ListGeospatialDataSources = "ListGeospatialDataSources"
     PutGeospatialDataSource = "PutGeospatialDataSource"

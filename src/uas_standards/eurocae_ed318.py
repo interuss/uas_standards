@@ -1,25 +1,25 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import Any, Literal
 
 from implicitdict import ImplicitDict, StringBasedDateTime
 
 
-class CodeAuthorityRole(str, Enum):
+class CodeAuthorityRole(StrEnum):
     AUTHORIZATION = "AUTHORIZATION"
     NOTIFICATION = "NOTIFICATION"
     INFORMATION = "INFORMATION"
 
 
-class CodeDaylightEventType(str, Enum):
+class CodeDaylightEventType(StrEnum):
     BMCT = "BMCT"
     SR = "SR"
     SS = "SS"
     EECT = "EECT"
 
 
-class UomDistance(str, Enum):
+class UomDistance(StrEnum):
     M = "m"
     FT = "ft"
 
@@ -29,12 +29,12 @@ CodeZoneIdentifierType = str
 CodeCountryISOType = str
 
 
-class CodeZoneVariantType(str, Enum):
+class CodeZoneVariantType(StrEnum):
     COMMON = "COMMON"
     CUSTOMIZED = "CUSTOMIZED"
 
 
-class CodeZoneType(str, Enum):
+class CodeZoneType(StrEnum):
     USPACE = "USPACE"
     PROHIBITED = "PROHIBITED"
     REQ_AUTHORIZATION = "REQ_AUTHORIZATION"
@@ -45,7 +45,7 @@ class CodeZoneType(str, Enum):
 ConditionExpressionType = str
 
 
-class CodeZoneReasonType(str, Enum):
+class CodeZoneReasonType(StrEnum):
     AIR_TRAFFIC = "AIR_TRAFFIC"
     SENSITIVE = "SENSITIVE"
     PRIVACY = "PRIVACY"
@@ -71,7 +71,7 @@ class TextLongType(ImplicitDict):
     lang: str
 
 
-class CodeWeekDayType(str, Enum):
+class CodeWeekDayType(StrEnum):
     MON = "MON"
     TUE = "TUE"
     WED = "WED"
@@ -89,7 +89,7 @@ TimeInterval = str  # TODO: Create appropriate type
 TimeType = str  # TODO: Create appropriate type
 
 
-class CodeYesNoType(str, Enum):
+class CodeYesNoType(StrEnum):
     YES = "YES"
     NO = "NO"
 
@@ -163,7 +163,7 @@ Geometry = (
 )  # fallback for GeometryCollection or future types
 
 
-class CodeVerticalReferenceType(str, Enum):
+class CodeVerticalReferenceType(StrEnum):
     AGL = "AGL"
     AMSL = "AMSL"
     WGS84 = "WGS84"

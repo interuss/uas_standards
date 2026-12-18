@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from implicitdict import ImplicitDict, StringBasedDateTime
 
@@ -71,7 +71,7 @@ class UASID(ImplicitDict):
     specific_session_id: SpecificSessionID | None
 
 
-class TimeFormat(str, Enum):
+class TimeFormat(StrEnum):
     RFC3339 = "RFC3339"
 
 
@@ -111,7 +111,7 @@ Altitude = float
 """An altitude, in meters, above the WGS84 ellipsoid."""
 
 
-class RIDHeightReference(str, Enum):
+class RIDHeightReference(StrEnum):
     """The reference datum above which the height is reported."""
 
     TakeoffLocation = "TakeoffLocation"
@@ -128,7 +128,7 @@ class RIDHeight(ImplicitDict):
     """The reference datum above which the height is reported."""
 
 
-class HorizontalAccuracy(str, Enum):
+class HorizontalAccuracy(StrEnum):
     """This is based on ADS-B NACp (plus the one extra increment).
 
     `HAUnknown`: Unknown horizontal accuracy
@@ -176,7 +176,7 @@ class HorizontalAccuracy(str, Enum):
     HA1m = "HA1m"
 
 
-class VerticalAccuracy(str, Enum):
+class VerticalAccuracy(StrEnum):
     """This is based on ADS-B Geodetic Vertical Accuracy (GVA) (plus the three extra increments)
 
     `VAUnknown`: Unknown vertical accuracy
@@ -218,7 +218,7 @@ class LatLngPoint(ImplicitDict):
     lat: Latitude
 
 
-class OperatorAltitudeAltitudeType(str, Enum):
+class OperatorAltitudeAltitudeType(StrEnum):
     """Source of data for the altitude field."""
 
     Takeoff = "Takeoff"
@@ -235,14 +235,14 @@ class OperatorAltitude(ImplicitDict):
     """Source of data for the altitude field."""
 
 
-class UAClassificationEUCategory(str, Enum):
+class UAClassificationEUCategory(StrEnum):
     EUCategoryUndefined = "EUCategoryUndefined"
     Open = "Open"
     Specific = "Specific"
     Certified = "Certified"
 
 
-class UAClassificationEUClass(str, Enum):
+class UAClassificationEUClass(StrEnum):
     EUClassUndefined = "EUClassUndefined"
     Class0 = "Class0"
     Class1 = "Class1"
@@ -264,7 +264,7 @@ TimestampAccuracy = float
 """Declaration of timestamp accuracy, which is the largest difference between Timestamp and true time of applicability for any of the following fields: Latitude, Longitude, Geodetic Altitude, Pressure Altitude of Position, Height. to determine time of applicability of the location data provided.  Expressed in seconds, precise to 1/10ths of seconds. The accuracy reflects the 95% uncertainty bound value for the timestamp."""
 
 
-class RIDOperationalStatus(str, Enum):
+class RIDOperationalStatus(StrEnum):
     """Indicates operational status of associated aircraft."""
 
     Undeclared = "Undeclared"
@@ -282,7 +282,7 @@ RIDSpeed = float
 """Ground speed of flight in meters per second."""
 
 
-class SpeedAccuracy(str, Enum):
+class SpeedAccuracy(StrEnum):
     """Provides quality/containment on horizontal ground speed.
 
     `SAUnknown`: Unknown speed accuracy
@@ -310,7 +310,7 @@ VerticalSpeed = float
 """Speed up (vertically) WGS84-HAE, m/s"""
 
 
-class UAType(str, Enum):
+class UAType(StrEnum):
     """The UA Type can help infer performance, speed, and duration of flights, for example, a
     "fixed wing" can generally fly in a forward direction only (as compared to a multi-rotor).
     This can also help differentiate aircraft types without sharing operationally sensitive
@@ -498,7 +498,7 @@ class DeleteTestResponse(ImplicitDict):
     """The complete set of test data deleted."""
 
 
-class OperationID(str, Enum):
+class OperationID(StrEnum):
     CreateTest = "createTest"
     DeleteTest = "deleteTest"
     QueryUserNotifications = "QueryUserNotifications"

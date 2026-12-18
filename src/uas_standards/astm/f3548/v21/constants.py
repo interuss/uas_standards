@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Scope(str, Enum):
+class Scope(StrEnum):
     StrategicCoordination = "utm.strategic_coordination"
     ConstraintManagement = "utm.constraint_management"
     ConstraintProcessing = "utm.constraint_processing"

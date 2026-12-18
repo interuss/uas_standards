@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from implicitdict import ImplicitDict, StringBasedDateTime
 
@@ -71,7 +71,7 @@ class DSSInstancesResponse(ImplicitDict):
     dss_instances: list[DSSInstance] | None = []
 
 
-class OperationID(str, Enum):
+class OperationID(StrEnum):
     GetVersion = "getVersion"
     ValidateOauth = "validateOauth"
     GetPool = "getPool"

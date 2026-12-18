@@ -1,5 +1,5 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Scope(str, Enum):
+class Scope(StrEnum):
     Inject = "utm.inject_test_data"
