@@ -37,6 +37,7 @@ UUIDv4Format = str
 
 
 EntityID = UUIDv4Format
+"""Identifier for an Entity communicated through the DSS.  Formatted as a UUIDv4."""
 
 
 class TimeFormat(str, Enum):

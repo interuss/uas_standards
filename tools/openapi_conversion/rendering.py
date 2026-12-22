@@ -88,8 +88,11 @@ def data_type(d_type: DataType) -> list[str]:
                 lines.append("")
             if d_type.fields:
                 lines.pop()
+            elif not docstring_lines:
+                lines.append("    pass")
     else:
         lines.append(f"{d_type.name} = {d_type.python_type}")
+        lines.extend(docstring_lines)
 
     return lines
 

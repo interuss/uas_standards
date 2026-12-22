@@ -56,9 +56,11 @@ Version = str
 
 
 EntityUUID = UUIDv4
+"""Universally-unique identifier for an Entity communicated through the DSS.  Formatted as UUIDv4."""
 
 
 SubscriptionUUID = UUIDv4
+"""Universally-unique identifier for a Subscription communicated through the DSS.  Formatted as UUIDv4."""
 
 
 RIDFlightID = str
@@ -420,9 +422,11 @@ Accordingly, this URL may not have a trailing '/' character.
 
 
 SubscriptionUSSBaseURL = USSBaseURL
+"""Base URL for the USS's implementation of the USS API, including the POST identification_service_areas endpoint where notifications for this Subscription will be received."""
 
 
 FlightsUSSBaseURL = USSBaseURL
+"""Base URL for the USS's implementation of the USS API, including the GET flights and GET flights/{id}/details endpoints where flight information can be obtained."""
 
 
 class Circle(ImplicitDict):
