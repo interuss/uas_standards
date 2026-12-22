@@ -30,9 +30,11 @@ Version = str
 
 
 EntityUUID = UUIDv4
+"""Universally-unique identifier for an Entity communicated through the DSS.  Formatted as UUIDv4."""
 
 
 SubscriptionUUID = UUIDv4
+"""Universally-unique identifier for a Subscription communicated through the DSS.  Formatted as UUIDv4."""
 
 
 RIDFlightID = str

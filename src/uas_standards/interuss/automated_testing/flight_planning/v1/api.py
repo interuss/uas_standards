@@ -41,8 +41,8 @@ class StatusResponse(ImplicitDict):
     """Indication of the API version implemented at this URL.  Must be "v0.7.0" when implementing this version of the API."""
 
 
-class FlightPlanAdditionalInformation(ImplicitDict):
-    """Any information relevant to a particular jurisdiction or use case not described in the standard schema. The keys and values must be agreed upon between the test designers and test participants."""
+FlightPlanAdditionalInformation = dict
+"""Any information relevant to a particular jurisdiction or use case not described in the standard schema. The keys and values must be agreed upon between the test designers and test participants."""
 
 
 class BasicFlightPlanInformationUsageState(str, Enum):
@@ -148,8 +148,8 @@ class DeleteFlightPlanResponse(ImplicitDict):
     """Nature of advisories included in the response to the user regarding their attempt to cancel/close their flight plan."""
 
 
-class ClearAreaOutcomeDetails(ImplicitDict):
-    """Optional free-form structured data to augment `message`."""
+ClearAreaOutcomeDetails = dict
+"""Optional free-form structured data to augment `message`."""
 
 
 class ClearAreaOutcome(ImplicitDict):

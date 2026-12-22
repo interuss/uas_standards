@@ -284,11 +284,16 @@ def make_data_types(api_name: str, schema: dict) -> tuple[DataType, list[DataTyp
                     f"Missing `items` declaration for {api_name} array type"
                 )
         elif schema["type"] == "object":
-            data_type.python_type = "ImplicitDict"
-            data_type.fields, further_types = _make_object_fields(
-                api_name, schema.get("properties", {}), set(schema.get("required", []))
-            )
-            additional_types.extend(further_types)
+            if schema.get("additionalProperties") or not schema.get("properties"):
+                data_type.python_type = "dict"
+            else:
+                data_type.python_type = "ImplicitDict"
+                data_type.fields, further_types = _make_object_fields(
+                    api_name,
+                    schema.get("properties", {}),
+                    set(schema.get("required", [])),
+                )
+                additional_types.extend(further_types)
         else:
             raise ValueError(
                 "Unrecognized type `{}` in {} type".format(schema["type"], api_name)
