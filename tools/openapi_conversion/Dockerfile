@@ -1,4 +1,4 @@
-FROM astral/uv:0.13.15-python3.13-trixie-slim@sha256:38698d254ca91aa02369aafb0d5eddad6b1a0efae58c9cbd692b2668a7f5ea24
+FROM astral/uv:0.13.16-python3.13-trixie-slim@sha256:ad12de099cb6fbf8dcc656b201ea7d6817989b6378142f525be2cbe60b630a33
 
 RUN mkdir -p /app/
 
